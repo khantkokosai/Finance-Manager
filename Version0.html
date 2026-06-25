@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="cyber-dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LEDGER // R15_V2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+/* ════════════════════════════════════════════
+   THEME TOKENS
+════════════════════════════════════════════ */
+[data-theme="cyber-dark"] {
+  --bg:        #050810;
+  --bg2:       #080d18;
+  --surf:      #0b1120;
+  --surf2:     #0f1830;
+  --border:    rgba(0,255,242,0.13);
+  --border-hi: rgba(0,255,242,0.28);
+  --text:      #e8f0ff;
+  --text2:     rgba(232,240,255,0.50);
+  --text3:     rgba(232,240,255,0.25);
+  --inp:       #06091a;
+  --inp-focus: #08122a;
+  --card-bg:   rgba(11,17,32,0.95);
+  --acc1: #00fff2; --acc1-dim: rgba(0,255,242,0.10); --acc1-glow: rgba(0,255,242,0.22);
+  --acc2: #ff2d78; --acc2-dim: rgba(255,45,120,0.10); --acc2-glow: rgba(255,45,120,0.22);
+  --acc3: #f5ff00; --acc3-dim: rgba(245,255,0,0.10);
+  --acc4: #39ff14; --acc4-dim: rgba(57,255,20,0.10);  --acc4-glow: rgba(57,255,20,0.18);
+  --acc5: #bf5fff; --acc5-dim: rgba(191,95,255,0.10);
+  --acc6: #ff6b35;
+  --font-display: 'Share Tech Mono', monospace;
+  --r: 4px;
+  --scanline: rgba(0,255,242,0.013);
+  --grid-line: rgba(0,255,242,0.025);
+  --neon-top: linear-gradient(90deg,transparent,#00fff2 35%,#bf5fff 65%,#ff2d78,transparent);
+}
+[data-theme="cyber-light"] {
+  --bg:        #eef2ff;
+  --bg2:       #e4eaff;
+  --surf:      #f4f7ff;
+  --surf2:     #ffffff;
+  --border:    rgba(0,140,220,0.20);
+  --border-hi: rgba(0,140,220,0.40);
+  --text:      #06091a;
+  --text2:     rgba(6,9,26,0.52);
+  --text3:     rgba(6,9,26,0.30);
+  --inp:       rgba(255,255,255,0.85);
+  --inp-focus: #ffffff;
+  --card-bg:   rgba(244,247,255,0.98);
+  --acc1: #0088bb; --acc1-dim: rgba(0,136,187,0.10); --acc1-glow: rgba(0,136,187,0.15);
+  --acc2: #cc1155; --acc2-dim: rgba(204,17,85,0.08);  --acc2-glow: rgba(204,17,85,0.12);
+  --acc3: #b87a00; --acc3-dim: rgba(184,122,0,0.10);
+  --acc4: #007a2f; --acc4-dim: rgba(0,122,47,0.10);   --acc4-glow: rgba(0,122,47,0.12);
+  --acc5: #6d28d9; --acc5-dim: rgba(109,40,217,0.10);
+  --acc6: #c2410c;
+  --font-display: 'Share Tech Mono', monospace;
+  --r: 4px;
+  --scanline: transparent;
+  --grid-line: rgba(0,136,187,0.06);
+  --neon-top: linear-gradient(90deg,transparent,#0088bb 35%,#6d28d9 65%,#cc1155,transparent);
+}
+[data-theme="glass"] {
+  --bg:        #060c18;
+  --bg2:       #090f1f;
+  --surf:      rgba(20,30,55,0.60);
+  --surf2:     rgba(255,255,255,0.05);
+  --border:    rgba(255,255,255,0.10);
+  --border-hi: rgba(255,255,255,0.22);
+  --text:      #f0f4ff;
+  --text2:     rgba(240,244,255,0.50);
+  --text3:     rgba(240,244,255,0.25);
+  --inp:       rgba(0,0,0,0.28);
+  --inp-focus: rgba(30,60,100,0.40);
+  --card-bg:   rgba(20,35,65,0.55);
+  --acc1: #22d3ee; --acc1-dim: rgba(34,211,238,0.12); --acc1-glow: rgba(34,211,238,0.20);
+  --acc2: #fb7185; --acc2-dim: rgba(251,113,133,0.10); --acc2-glow: rgba(251,113,133,0.18);
+  --acc3: #fbbf24; --acc3-dim: rgba(251,191,36,0.10);
+  --acc4: #34d399; --acc4-dim: rgba(52,211,153,0.10);  --acc4-glow: rgba(52,211,153,0.16);
+  --acc5: #a78bfa; --acc5-dim: rgba(167,139,250,0.10);
+  --acc6: #fb923c;
+  --font-display: 'Inter', sans-serif;
+  --r: 16px;
+  --scanline: transparent;
+  --grid-line: transparent;
+  --neon-top: linear-gradient(90deg,transparent,rgba(34,211,238,0.6),rgba(167,139,250,0.5),rgba(251,113,133,0.5),transparent);
+}
+
+/* ════════════════════════════════════════════
+   BASE
+════════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body {
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  font-size:14px;
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+/* CRT scanlines */
+body::after {
+  content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;
+  background:repeating-linear-gradient(0deg,var(--scanline) 0,var(--scanline) 1px,transparent 1px,transparent 3px);
+}
+/* Grid bg */
+body::before {
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+                   linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+/* Glass mesh */
+[data-theme="glass"] body::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%,rgba(34,211,238,0.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 85% 20%,rgba(167,139,250,0.06) 0%,transparent 55%),
+    radial-gradient(ellipse 70% 60% at 50% 90%,rgba(251,113,133,0.05) 0%,transparent 60%),
+    var(--bg);
+  background-size:auto;
+}
+
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-thumb{background:var(--border-hi);border-radius:2px}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+
+/* ════════════════════════════════════════════
+   LAYOUT
+════════════════════════════════════════════ */
+.app{max-width:920px;margin:0 auto;padding:16px;position:relative;z-index:1}
+
+/* ════════════════════════════════════════════
+   CARD
+════════════════════════════════════════════ */
+.card {
+  background:var(--card-bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:18px;
+  margin-bottom:12px;
+  position:relative;
+  overflow:hidden;
+  transition:background .3s,border .3s;
+}
+/* Glass blur */
+[data-theme="glass"] .card {
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+/* Glass inner highlight */
+[data-theme="glass"] .card::before {
+  content:'';position:absolute;inset:0;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,0.07) 0%,transparent 55%);
+  pointer-events:none;z-index:0;
+}
+[data-theme="glass"] .card>*{position:relative;z-index:1}
+/* Cyber top accent line */
+[data-theme="cyber-dark"] .card::after,
+[data-theme="cyber-light"] .card::after {
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-hi),transparent);
+  pointer-events:none;
+}
+/* Corner brackets (cyber only) */
+[data-theme="cyber-dark"] .card::before,
+[data-theme="cyber-light"] .card::before {
+  content:'';position:absolute;top:-1px;left:-1px;
+  width:12px;height:12px;
+  border-top:2px solid var(--acc1);
+  border-left:2px solid var(--acc1);
+  border-radius:var(--r) 0 0 0;
+  pointer-events:none;z-index:2;
+}
+
+/* ════════════════════════════════════════════
+   NEON TOP BAR
+════════════════════════════════════════════ */
+.neon-bar {
+  height:2px;
+  background:var(--neon-top);
+  margin-bottom:12px;
+  border-radius:1px;
+  box-shadow:0 0 8px var(--acc1-glow);
+}
+
+/* ════════════════════════════════════════════
+   HEADER
+════════════════════════════════════════════ */
+.header{padding:20px;margin-bottom:12px}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.badge {
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--acc1-dim);border:1px solid var(--acc1);
+  color:var(--acc1);font-family:var(--font-display);
+  font-size:10px;letter-spacing:.10em;text-transform:uppercase;
+  padding:4px 12px;border-radius:var(--r);margin-bottom:8px;
+}
+[data-theme="cyber-dark"] .badge{box-shadow:0 0 8px var(--acc1-glow);text-shadow:0 0 6px var(--acc1)}
+.h1 {
+  font-family:var(--font-display);
+  font-size:clamp(18px,5vw,28px);letter-spacing:.03em;line-height:1.1;
+  color:var(--text);
+}
+[data-theme="cyber-dark"] .h1{text-shadow:0 0 20px rgba(0,255,242,0.25)}
+[data-theme="glass"] .h1 {
+  background:linear-gradient(135deg,#fff 0%,rgba(255,255,255,0.6) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.h1 .a1{color:var(--acc1)}
+[data-theme="cyber-dark"] .h1 .a1{text-shadow:0 0 14px var(--acc1)}
+[data-theme="glass"] .h1 .a1{-webkit-text-fill-color:var(--acc1)}
+.h1 .a2{color:var(--acc2)}
+.header-sub{font-size:11px;color:var(--text2);margin-top:4px;font-family:var(--font-display);letter-spacing:.05em}
+.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat-pill {
+  background:var(--surf2);border:1px solid var(--border);
+  border-radius:var(--r);padding:9px 16px;
+  display:flex;flex-direction:column;gap:3px;flex:1;min-width:100px;
+}
+.stat-pill .lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.10em;color:var(--text3);font-family:var(--font-display)}
+.stat-pill .val{font-size:13px;font-weight:800;color:var(--acc1)}
+[data-theme="cyber-dark"] .stat-pill .val{text-shadow:0 0 8px var(--acc1-glow)}
+.stat-pill .val.y{color:var(--acc3)}
+
+/* ════════════════════════════════════════════
+   THEME SWITCHER
+════════════════════════════════════════════ */
+.theme-switcher{display:flex;gap:4px;background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:3px}
+.theme-btn {
+  padding:6px 10px;border-radius:calc(var(--r) - 2px);border:none;
+  background:transparent;color:var(--text2);font-size:10px;font-weight:700;
+  cursor:pointer;font-family:var(--font-display);letter-spacing:.06em;
+  text-transform:uppercase;transition:all .2s;white-space:nowrap;
+}
+.theme-btn.active{background:var(--acc1-dim);color:var(--acc1);border:1px solid var(--acc1)}
+[data-theme="cyber-dark"] .theme-btn.active{box-shadow:0 0 8px var(--acc1-dim)}
+.theme-btn:hover:not(.active){color:var(--text);background:rgba(255,255,255,0.05)}
+
+/* ════════════════════════════════════════════
+   PROGRESS
+════════════════════════════════════════════ */
+.progress-section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:480px){.progress-section{grid-template-columns:1fr}}
+.progress-card{padding:16px}
+.pc-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.pc-lbl{font-size:11px;font-weight:700;color:var(--text2);display:flex;align-items:center;gap:6px;font-family:var(--font-display);letter-spacing:.04em}
+.pc-pct{font-size:20px;font-weight:900;color:var(--acc1);font-family:var(--font-display)}
+[data-theme="cyber-dark"] .pc-pct{text-shadow:0 0 10px var(--acc1-glow)}
+.pc-pct.p2{color:var(--acc2)}
+[data-theme="cyber-dark"] .pc-pct.p2{text-shadow:0 0 10px var(--acc2-glow)}
+.pc-amt{font-size:10px;color:var(--text3);margin-bottom:8px;font-family:var(--font-display)}
+.bar-track{width:100%;height:5px;background:rgba(128,128,128,0.12);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.bar1{background:var(--acc1)}
+.bar2{background:var(--acc2)}
+[data-theme="glass"] .bar1{background:linear-gradient(90deg,var(--acc1),var(--acc5))}
+[data-theme="glass"] .bar2{background:linear-gradient(90deg,var(--acc2),var(--acc4))}
+[data-theme="cyber-dark"] .bar1{box-shadow:0 0 6px var(--acc1)}
+[data-theme="cyber-dark"] .bar2{box-shadow:0 0 6px var(--acc2)}
+
+/* ════════════════════════════════════════════
+   TABS
+════════════════════════════════════════════ */
+.tabs{display:flex;gap:3px;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:4px;margin-bottom:12px}
+.tab{flex:1;padding:9px 8px;border-radius:calc(var(--r) - 2px);border:none;background:transparent;color:var(--text2);font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s;font-family:var(--font-display);white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.tab.active{background:var(--acc1-dim);color:var(--acc1);border:1px solid var(--acc1)}
+[data-theme="cyber-dark"] .tab.active{box-shadow:0 0 10px var(--acc1-dim);text-shadow:0 0 8px var(--acc1)}
+[data-theme="glass"] .tab.active{backdrop-filter:blur(8px)}
+.tab:hover:not(.active){color:var(--text);background:rgba(255,255,255,0.04)}
+.panel{display:none}.panel.active{display:block}
+
+/* ════════════════════════════════════════════
+   CARD TITLE / DOTS
+════════════════════════════════════════════ */
+.card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.10em;color:var(--text2);margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;font-family:var(--font-display)}
+.ctl{display:flex;align-items:center;gap:8px}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.d1{background:var(--acc1);box-shadow:0 0 6px var(--acc1)}
+.d2{background:var(--acc2);box-shadow:0 0 6px var(--acc2)}
+.d3{background:var(--acc3)}
+.d4{background:var(--acc4);box-shadow:0 0 6px var(--acc4)}
+.d5{background:var(--acc5)}
+[data-theme="cyber-light"] .d1,[data-theme="glass"] .d1{box-shadow:none}
+[data-theme="cyber-light"] .d2,[data-theme="glass"] .d2{box-shadow:none}
+[data-theme="cyber-light"] .d4,[data-theme="glass"] .d4{box-shadow:none}
+
+/* ════════════════════════════════════════════
+   FIELDS / INPUTS
+════════════════════════════════════════════ */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);font-family:var(--font-display)}
+.iw{position:relative}
+.ipfx{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:var(--text3);pointer-events:none;font-family:var(--font-display)}
+input[type=number],input[type=text]{
+  width:100%;background:var(--inp);border:1px solid var(--border);
+  border-radius:var(--r);padding:10px 12px;
+  color:var(--text);font-family:'Inter',sans-serif;font-size:14px;font-weight:700;
+  outline:none;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+input[type=text]{font-size:13px}
+input.pfx{padding-left:30px}
+input:focus{border-color:var(--acc1);background:var(--inp-focus);box-shadow:0 0 0 2px var(--acc1-dim)}
+[data-theme="cyber-dark"] input:focus{box-shadow:0 0 0 2px var(--acc1-dim),0 0 14px var(--acc1-dim)}
+input.cv{color:var(--acc1)} input.cg{color:var(--acc4)} input.cr{color:var(--acc2)} input.cy{color:var(--acc3)}
+input:disabled{background:rgba(128,128,128,0.06);color:var(--text3);cursor:not-allowed;border-color:var(--border)}
+input::placeholder{color:var(--text3);font-weight:400}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:500px){.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr}}
+
+/* ════════════════════════════════════════════
+   DIVIDER / SUMMARY
+════════════════════════════════════════════ */
+.divider{height:1px;background:var(--border);margin:14px 0}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.srow .sl{font-size:11px;color:var(--text2);font-family:var(--font-display)}
+.srow .sv{font-size:13px;font-weight:800}
+
+/* ════════════════════════════════════════════
+   RESULT BOXES
+════════════════════════════════════════════ */
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:460px){.rgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:320px){.rgrid{grid-template-columns:1fr}}
+.rbox{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:14px;position:relative;overflow:hidden}
+.rbox::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.rbox .rl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px;font-family:var(--font-display)}
+.rbox .rv{font-size:16px;font-weight:900;line-height:1;font-family:var(--font-display)}
+.rbox .ru{font-size:9px;color:var(--text3);margin-top:4px;font-family:var(--font-display)}
+.rb1::before{background:var(--acc1)} .rb1 .rv{color:var(--acc1)}
+.rb2::before{background:var(--acc2)} .rb2 .rv{color:var(--acc2)}
+.rb3::before{background:var(--acc3)} .rb3 .rv{color:var(--acc3)}
+.rb4::before{background:var(--acc4)} .rb4 .rv{color:var(--acc4)}
+[data-theme="cyber-dark"] .rb1 .rv{text-shadow:0 0 8px var(--acc1-glow)}
+[data-theme="cyber-dark"] .rb2 .rv{text-shadow:0 0 8px var(--acc2-glow)}
+[data-theme="cyber-dark"] .rb4 .rv{text-shadow:0 0 8px var(--acc4-glow)}
+
+/* ════════════════════════════════════════════
+   DEBT BLOCK
+════════════════════════════════════════════ */
+.debt-block{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:14px}
+.debt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.debt-name{font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dtag{font-size:9px;font-weight:700;padding:3px 9px;border-radius:calc(var(--r) - 2px);text-transform:uppercase;letter-spacing:.05em;font-family:var(--font-display)}
+.dt-r{background:var(--acc2-dim);color:var(--acc2);border:1px solid rgba(var(--acc2-rgb,.5),0.25)}
+.dt-g{background:var(--acc4-dim);color:var(--acc4);border:1px solid rgba(var(--acc4-rgb,.5),0.25)}
+.dt-y{background:var(--acc3-dim);color:var(--acc3);border:1px solid rgba(var(--acc3-rgb,.5),0.25)}
+.dt-r{border-color:var(--acc2);opacity:.9}
+.dt-g{border-color:var(--acc4);opacity:.9}
+.debt-rem{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:5px;font-family:var(--font-display)}
+.debt-rem strong{font-size:13px;font-weight:800}
+
+/* ════════════════════════════════════════════
+   INFO ROWS
+════════════════════════════════════════════ */
+.irow{display:flex;justify-content:space-between;border-radius:calc(var(--r) - 2px);padding:8px 12px;margin-top:8px;font-size:11px;font-weight:500;font-family:var(--font-display)}
+.irow.ir{background:var(--acc2-dim);border:1px solid rgba(255,45,120,.18);color:var(--acc2)}
+.irow.ir strong{color:var(--acc2)}
+.irow.iy{background:var(--acc3-dim);border:1px solid rgba(245,255,0,.15);color:var(--acc3)}
+.irow.iy strong{color:var(--acc3)}
+.irow.io{background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.18);color:var(--acc6)}
+.irow.io strong{color:var(--acc6)}
+[data-theme="cyber-light"] .irow.ir{color:var(--acc2)}
+[data-theme="cyber-light"] .irow.iy{color:var(--acc3)}
+
+/* ════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:var(--r);padding:8px 14px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font-display);transition:all .2s;border:none;text-transform:uppercase;letter-spacing:.05em}
+.btn:active{transform:scale(.97)}
+.btn-save{background:var(--acc4-dim);border:1px solid var(--acc4);color:var(--acc4)}
+[data-theme="cyber-dark"] .btn-save{box-shadow:0 0 10px var(--acc4-dim);text-shadow:0 0 6px var(--acc4)}
+.btn-save:hover{background:rgba(57,255,20,.18)}
+.btn-save.saving{opacity:.5;pointer-events:none}
+.btn-reset{background:transparent;border:1px solid var(--border-hi);color:var(--text2)}
+.btn-reset:hover{border-color:var(--acc2);color:var(--acc2)}
+.btn-edit{background:transparent;border:1px solid var(--border);color:var(--text3)}
+.btn-edit:hover{border-color:var(--acc3);color:var(--acc3)}
+.btn-edit.active{background:var(--acc3-dim);border-color:var(--acc3);color:var(--acc3)}
+.btn-add{background:var(--acc1-dim);border:1px solid var(--acc1);color:var(--acc1)}
+.btn-add:hover{background:rgba(0,255,242,.16)}
+.btn-del{background:transparent;border:1px solid rgba(255,45,120,.15);color:var(--acc2);padding:6px 10px;font-size:10px;border-radius:calc(var(--r) - 1px);opacity:.55}
+.btn-del:hover{background:var(--acc2-dim);border-color:var(--acc2);opacity:1}
+
+/* ════════════════════════════════════════════
+   LOCK NOTICE
+════════════════════════════════════════════ */
+.lock-notice{font-size:10px;color:var(--text3);display:flex;align-items:center;gap:5px;margin-top:10px;padding:7px 11px;background:var(--surf2);border-radius:var(--r);border:1px solid var(--border);font-family:var(--font-display);letter-spacing:.04em}
+
+/* ════════════════════════════════════════════
+   MONTH NAV
+════════════════════════════════════════════ */
+.month-nav{display:flex;gap:8px;align-items:center;background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:10px 14px;margin-bottom:12px;flex-wrap:wrap}
+.month-nav select{flex:1;min-width:150px;background:var(--inp);border:1px solid var(--border);border-radius:calc(var(--r) - 2px);padding:9px 12px;color:var(--acc1);font-family:var(--font-display);font-size:12px;outline:none;cursor:pointer;letter-spacing:.04em}
+.month-nav select:focus{border-color:var(--acc1)}
+.nav-btn{background:var(--surf2);border:1px solid var(--border);color:var(--text2);border-radius:calc(var(--r) - 2px);padding:9px 12px;font-size:13px;cursor:pointer;transition:all .2s}
+.nav-btn:hover{border-color:var(--acc1);color:var(--acc1)}
+
+/* ════════════════════════════════════════════
+   DEFICIT
+════════════════════════════════════════════ */
+.deficit-warn{display:none;margin-top:12px;background:var(--acc2-dim);border:1px solid rgba(255,45,120,.25);border-radius:var(--r);padding:12px 16px;font-size:12px;color:var(--acc2);font-weight:600;font-family:var(--font-display)}
+
+/* ════════════════════════════════════════════
+   CREDITOR SUB-CARD
+════════════════════════════════════════════ */
+.cred-sub{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:10px;position:relative;overflow:hidden}
+
+/* ════════════════════════════════════════════
+   TABLE
+════════════════════════════════════════════ */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+thead tr{background:var(--surf2)}
+th{padding:10px 12px;text-align:right;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);white-space:nowrap;border-bottom:1px solid var(--border);font-family:var(--font-display)}
+th:first-child{text-align:left}
+td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--border);font-weight:600;white-space:nowrap}
+td:first-child{text-align:left;font-weight:700}
+tbody tr{transition:background .12s;cursor:pointer}
+tbody tr:hover{background:var(--acc1-dim)}
+tbody tr.arow{background:rgba(0,0,0,.02);border-left:2px solid var(--acc1)}
+[data-theme="cyber-dark"] tbody tr.arow{background:rgba(0,255,242,.04)}
+[data-theme="glass"] tbody tr.arow{background:rgba(34,211,238,.05)}
+tbody tr:last-child td{border-bottom:none}
+.tc1{color:var(--acc1)}.tc2{color:var(--acc2)}.tc3{color:var(--acc3)}.tc4{color:var(--acc4)}.tc5{color:var(--text2)}.tc6{color:#f87171;font-weight:800}.tc7{color:var(--acc6)}
+.bdef{background:var(--acc2-dim);color:var(--acc2);font-size:9px;padding:1px 6px;border-radius:3px;font-weight:700;margin-left:4px}
+
+/* ════════════════════════════════════════════
+   TOAST
+════════════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:var(--surf);border:1px solid var(--acc4);color:var(--acc4);
+  padding:10px 22px;border-radius:var(--r);font-size:12px;font-weight:700;
+  z-index:9999;transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.4);
+  font-family:var(--font-display);letter-spacing:.05em;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.error{border-color:var(--acc2);color:var(--acc2)}
+[data-theme="cyber-dark"] .toast{box-shadow:0 8px 24px rgba(0,0,0,.5),0 0 16px var(--acc4-dim)}
+
+/* ════════════════════════════════════════════
+   CONFIRM MODAL
+════════════════════════════════════════════ */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:9990;
+  background:rgba(0,0,0,0.65);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;
+}
+.modal-overlay.show{display:flex}
+.modal-box{
+  background:var(--surf);border:1px solid var(--acc2);
+  border-radius:var(--r);padding:24px;max-width:340px;width:90%;
+  position:relative;box-shadow:0 0 30px var(--acc2-dim);
+}
+[data-theme="cyber-dark"] .modal-box{box-shadow:0 0 30px var(--acc2-glow)}
+.modal-title{font-family:var(--font-display);font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.modal-msg{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+
+@media(max-width:400px){.rgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- NEON BAR -->
+<div class="neon-bar"></div>
+
+<!-- HEADER -->
+<div class="header card">
+  <div class="header-top">
+    <div>
+      <div class="badge"><i class="fa-solid fa-motorcycle"></i>&nbsp;LEDGER_SYS // v6</div>
+      <div class="h1">FINANCIAL <span class="a1">→</span> <span class="a2">R15_V2</span></div>
+      <div class="header-sub">> DEBT_REPAYMENT · BIKE_GOAL · DYNAMIC_CATEGORIES</div>
+    </div>
+    <div class="header-actions">
+      <div class="theme-switcher">
+        <button class="theme-btn active" onclick="setTheme('cyber-dark',this)">⚡ DARK</button>
+        <button class="theme-btn" onclick="setTheme('cyber-light',this)">☀ LIGHT</button>
+        <button class="theme-btn" onclick="setTheme('glass',this)">💎 GLASS</button>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+    <div class="header-stats">
+      <div class="stat-pill"><span class="lbl">> BIKE_GOAL</span><span class="val y">5,000,000 MMK</span></div>
+      <div class="stat-pill"><span class="lbl">> SAVED</span><span class="val" id="hdr-saved">0 MMK</span></div>
+      <div class="stat-pill"><span class="lbl">> DEBT_REM</span><span class="val" id="hdr-debt-rem">0 MMK</span></div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn btn-save" onclick="saveManual()" id="save-btn"><i class="fa-solid fa-floppy-disk"></i> SAVE</button>
+      <button class="btn btn-reset" onclick="confirmReset()"><i class="fa-solid fa-rotate-left"></i> RESET</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-card card">
+    <div class="pc-head"><div class="pc-lbl"><i class="fa-solid fa-piggy-bank"></i> BIKE_FUND</div><div class="pc-pct" id="bike-pct">0%</div></div>
+    <div class="pc-amt" id="bike-amt">0 / 5,000,000 MMK</div>
+    <div class="bar-track"><div class="bar-fill bar1" id="bike-bar" style="width:0%"></div></div>
+  </div>
+  <div class="progress-card card">
+    <div class="pc-head"><div class="pc-lbl"><i class="fa-solid fa-heart-crack"></i> DEBT_CLEARED</div><div class="pc-pct p2" id="debt-pct">0%</div></div>
+    <div class="pc-amt" id="debt-amt">0 / 0 MMK</div>
+    <div class="bar-track"><div class="bar-fill bar2" id="debt-bar" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('setup',this)"><i class="fa-solid fa-database"></i> SETUP</button>
+  <button class="tab" onclick="switchTab('entry',this)"><i class="fa-solid fa-pen-to-square"></i> ENTRY</button>
+  <button class="tab" onclick="switchTab('overview',this)"><i class="fa-solid fa-table"></i> OVERVIEW</button>
+</div>
+
+<!-- ══ TAB 1: SETUP ══ -->
+<div id="panel-setup" class="panel active">
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ctl"><span class="dot d2"></span> CREDITORS // အကြွေးယူသူများ</div>
+      <button class="btn btn-edit" onclick="toggleEdit('creditors',this)" id="edit-creditors"><i class="fa-solid fa-lock"></i> EDIT</button>
+    </div>
+    <div id="creditors-list"></div>
+    <div id="creditors-lock-notice" class="lock-notice"><i class="fa-solid fa-lock"></i>&nbsp; EDIT နှိပ်မှ ပြင်ဆင်နိုင်သည်</div>
+    <div id="add-creditor-row" style="display:none;margin-top:12px">
+      <div class="divider" style="margin-top:0"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="flex:2;min-width:110px"><label>အမည်</label><input type="text" id="new-cred-name" placeholder="Uncle Min"></div>
+        <div class="field" style="flex:2;min-width:110px"><label>မူလကြွေး (Ks)</label><div class="iw"><span class="ipfx">Ks</span><input type="number" id="new-cred-amount" placeholder="0" class="pfx"></div></div>
+        <div class="field" style="flex:1;min-width:80px"><label>တိုး (%/mo)</label><input type="number" id="new-cred-rate" placeholder="0" min="0" max="100"></div>
+        <button class="btn btn-add" onclick="addCreditor()" style="align-self:flex-end;white-space:nowrap"><i class="fa-solid fa-plus"></i> ADD</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ctl"><span class="dot d4"></span> EXPENSES // အသုံးစရိတ် Categories</div>
+      <button class="btn btn-edit" onclick="toggleEdit('expenses',this)" id="edit-expenses"><i class="fa-solid fa-lock"></i> EDIT</button>
+    </div>
+    <div id="expenses-list"></div>
+    <div id="expenses-lock-notice" class="lock-notice"><i class="fa-solid fa-lock"></i>&nbsp; EDIT နှိပ်မှ ပြင်ဆင်နိုင်သည်</div>
+    <div id="add-expense-row" style="display:none;margin-top:12px">
+      <div class="divider" style="margin-top:0"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="flex:2;min-width:140px"><label>Category အမည်</label><input type="text" id="new-exp-name" placeholder="Transport"></div>
+        <button class="btn btn-add" onclick="addExpenseCategory()" style="align-self:flex-end"><i class="fa-solid fa-plus"></i> ADD</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="background:var(--surf2)">
+    <div class="card-title"><div class="ctl"><span class="dot d1"></span> SUMMARY</div></div>
+    <div id="setup-summary"></div>
+  </div>
+
+</div>
+
+<!-- ══ TAB 2: MONTH ENTRY ══ -->
+<div id="panel-entry" class="panel">
+
+  <div class="month-nav">
+    <button class="nav-btn" onclick="prevMonth()"><i class="fa-solid fa-chevron-left"></i></button>
+    <select id="month-select" onchange="renderEntry()">
+      <option value="0">// JANUARY</option><option value="1">// FEBRUARY</option>
+      <option value="2">// MARCH</option><option value="3">// APRIL</option>
+      <option value="4">// MAY</option><option value="5">// JUNE</option>
+      <option value="6">// JULY</option><option value="7">// AUGUST</option>
+      <option value="8">// SEPTEMBER</option><option value="9">// OCTOBER</option>
+      <option value="10">// NOVEMBER</option><option value="11">// DECEMBER</option>
+    </select>
+    <button class="nav-btn" onclick="nextMonth()"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <div class="ctl"><span class="dot d4"></span> INCOME // ဝင်ငွေ</div>
+      <button class="btn btn-edit" onclick="toggleEntryLock('income',this)" id="edit-income"><i class="fa-solid fa-lock"></i> EDIT</button>
+    </div>
+    <div class="field">
+      <label>လစာ (SALARY)</label>
+      <div class="iw"><span class="ipfx">Ks</span>
+        <input type="number" id="e-salary" placeholder="0" class="pfx cg" disabled oninput="updateEntry('salary',this.value)">
+      </div>
+    </div>
+    <div id="income-lock-notice" class="lock-notice" style="margin-top:8px"><i class="fa-solid fa-lock"></i>&nbsp; EDIT နှိပ်မှ ပြင်ဆင်နိုင်သည်</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="ctl"><span class="dot d2"></span> EXPENSES // အသုံးစရိတ်</div></div>
+    <div id="entry-expenses-list"></div>
+    <div class="divider"></div>
+    <div class="srow"><span class="sl">&gt; TOTAL_EXPENSES</span><span class="sv" style="color:var(--acc2)" id="e-total-exp">0 MMK</span></div>
+    <div class="srow"><span class="sl" style="font-weight:800;color:var(--text)">&gt; AVAILABLE</span><span class="sv" style="color:var(--acc4);font-size:16px" id="e-available">0 MMK</span></div>
+  </div>
+
+  <div id="entry-creditors-list"></div>
+
+  <div class="rgrid">
+    <div class="rbox rb2"><div class="rl">TOTAL_OUT</div><div class="rv" id="e-total-pay">0</div><div class="ru">MMK</div></div>
+    <div class="rbox rb4"><div class="rl">LEFTOVER</div><div class="rv" id="e-leftover">0</div><div class="ru">MMK</div></div>
+    <div class="rbox rb3"><div class="rl">DEBT_REM</div><div class="rv" id="e-rem-total">0</div><div class="ru">MMK</div></div>
+  </div>
+  <div class="deficit-warn" id="deficit-warn">⚠ DEFICIT — <span id="deficit-amt"></span> MMK လိုနေသည်</div>
+
+</div>
+
+<!-- ══ TAB 3: OVERVIEW ══ -->
+<div id="panel-overview" class="panel">
+  <div class="card" style="padding:0;overflow:hidden">
+    <div class="tbl-wrap">
+      <table><thead><tr id="overview-thead"></tr></thead><tbody id="overview-body"></tbody></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:12px;background:var(--surf2)">
+    <div class="card-title"><div class="ctl"><span class="dot d1"></span> 12_MONTH TOTAL</div></div>
+    <div class="rgrid" style="margin-top:0">
+      <div class="rbox rb1"><div class="rl">TOTAL_SAVED</div><div class="rv" id="ov-saved">0</div><div class="ru">MMK</div></div>
+      <div class="rbox rb2"><div class="rl">DEBT_PAID</div><div class="rv" id="ov-paid">0</div><div class="ru">MMK</div></div>
+      <div class="rbox rb4"><div class="rl">BIKE_%</div><div class="rv" id="ov-bike-pct">0%</div><div class="ru">of 5,000,000</div></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title">CONFIRM</div>
+    <div class="modal-msg" id="modal-msg"></div>
+    <div class="modal-actions">
+      <button class="btn btn-reset" onclick="closeModalDirect()">CANCEL</button>
+      <button class="btn btn-save" id="modal-confirm-btn" style="background:var(--acc2-dim);border-color:var(--acc2);color:var(--acc2)">CONFIRM</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════
+// THEME
+// ════════════════════════════════════
+function setTheme(name, btn) {
+  document.documentElement.setAttribute('data-theme', name);
+  localStorage.setItem('fl_theme', name);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+(function(){
+  const t = localStorage.getItem('fl_theme') || 'cyber-dark';
+  document.documentElement.setAttribute('data-theme', t);
+  // Sync button after DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => {
+      b.classList.toggle('active',
+        (b.textContent.includes('DARK') && t==='cyber-dark') ||
+        (b.textContent.includes('LIGHT') && t==='cyber-light') ||
+        (b.textContent.includes('GLASS') && t==='glass')
+      );
+    });
+  });
+})();
+
+// ════════════════════════════════════
+// CONFIRM MODAL (replaces confirm())
+// ════════════════════════════════════
+let _modalResolve = null;
+function showConfirm(msg) {
+  return new Promise(resolve => {
+    _modalResolve = resolve;
+    document.getElementById('modal-msg').textContent = msg;
+    document.getElementById('modal').classList.add('show');
+    document.getElementById('modal-confirm-btn').onclick = () => { closeModalDirect(); resolve(true); };
+  });
+}
+function closeModal(e) { if (e.target === document.getElementById('modal')) { closeModalDirect(); if(_modalResolve) _modalResolve(false); } }
+function closeModalDirect() { document.getElementById('modal').classList.remove('show'); _modalResolve = null; }
+
+// ════════════════════════════════════
+// STATE
+// ════════════════════════════════════
+const BIKE_GOAL   = 5000000;
+const STORAGE_KEY = 'fl_v6';
+const MONTHS = ['January','February','March','April','May','June',
+                'July','August','September','October','November','December'];
+
+let creditors = [];
+let expCats   = [];
+let ledger    = [];
+let editState = { creditors:false, expenses:false };
+let incomeLocked = true;
+
+const $   = id => document.getElementById(id);
+const fmt = n  => new Intl.NumberFormat().format(Math.round(n||0));
+const num = v  => { const x=parseFloat(v)||0; return x<0?0:x; };
+const uid = () => Math.random().toString(36).slice(2,8);
+
+// ════════════════════════════════════
+// STORAGE
+// ════════════════════════════════════
+function save() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({creditors,expCats,ledger}));
+}
+function saveManual() {
+  const btn=$('save-btn');
+  btn.classList.add('saving');
+  btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> SAVING...';
+  try { save(); showToast('// SAVED OK'); }
+  catch(e) { showToast('// SAVE FAILED',true); }
+  setTimeout(()=>{ btn.classList.remove('saving'); btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> SAVE'; },800);
+}
+function showToast(msg, isErr) {
+  const t=$('toast');
+  t.textContent=msg; t.className='toast'+(isErr?' error':'');
+  t.offsetHeight; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+function init() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    try {
+      const s = JSON.parse(raw);
+      creditors = s.creditors || [];
+      expCats   = s.expCats   || [];
+      ledger    = s.ledger    || [];
+    } catch(e) { creditors=[]; expCats=[]; ledger=[]; }
+  }
+  if (!creditors.length) {
+    creditors = [
+      {id:uid(),name:'Grandma',     initAmount:0,rate:7},
+      {id:uid(),name:'Elder Sister',initAmount:0,rate:0},
+      {id:uid(),name:'Ma Ei Kay',   initAmount:0,rate:0},
+      {id:uid(),name:'Sai Thiha',   initAmount:0,rate:0},
+      {id:uid(),name:'Yadana',      initAmount:0,rate:0},
+      {id:uid(),name:'Ma Haymar',   initAmount:0,rate:0},
+    ];
+  }
+  if (!expCats.length) {
+    expCats = [{id:uid(),name:'Room Rent'},{id:uid(),name:'Food'}];
+  }
+  ensureLedger();
+  editState = {creditors:false, expenses:false};
+  incomeLocked = true;
+  renderSetup();
+  renderEntry();
+}
+function ensureLedger() {
+  while (ledger.length < 12)
+    ledger.push({salary:0, expValues:{}, payments:{}});
+  // Ensure objects exist
+  ledger.forEach(m => {
+    if (!m.expValues) m.expValues = {};
+    if (!m.payments)  m.payments  = {};
+  });
+}
+
+// ════════════════════════════════════
+// TABS
+// ════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  $('panel-'+name).classList.add('active');
+  btn.classList.add('active');
+  if (name==='overview') renderOverview();
+}
+
+// ════════════════════════════════════
+// EDIT TOGGLES
+// ════════════════════════════════════
+function toggleEdit(section, btn) {
+  editState[section] = !editState[section];
+  const open = editState[section];
+  btn.classList.toggle('active', open);
+  btn.innerHTML = open
+    ? '<i class="fa-solid fa-lock-open"></i> EDITING'
+    : '<i class="fa-solid fa-lock"></i> EDIT';
+  $(`${section}-lock-notice`).style.display = open ? 'none' : 'flex';
+  $(`add-${section==='creditors'?'creditor':'expense'}-row`).style.display = open ? 'block' : 'none';
+  document.querySelectorAll(`.del-${section}`).forEach(b => b.style.display = open ? 'inline-flex' : 'none');
+  document.querySelectorAll(`.${section}-input`).forEach(el => {
+    el.disabled = !open;
+    el.style.opacity = open ? '1' : '0.55';
+  });
+}
+function toggleEntryLock(section, btn) {
+  incomeLocked = !incomeLocked;
+  btn.classList.toggle('active', !incomeLocked);
+  btn.innerHTML = incomeLocked
+    ? '<i class="fa-solid fa-lock"></i> EDIT'
+    : '<i class="fa-solid fa-lock-open"></i> EDITING';
+  $('income-lock-notice').style.display = incomeLocked ? 'flex' : 'none';
+  const el = $('e-salary');
+  if (el) { el.disabled = incomeLocked; el.style.opacity = incomeLocked ? '0.55' : '1'; }
+}
+function lockIncome() {
+  incomeLocked = true;
+  const btn = $('edit-income');
+  if (btn) { btn.classList.remove('active'); btn.innerHTML='<i class="fa-solid fa-lock"></i> EDIT'; }
+  $('income-lock-notice').style.display = 'flex';
+  const el = $('e-salary');
+  if (el) { el.disabled = true; el.style.opacity = '0.55'; }
+}
+
+// ════════════════════════════════════
+// ADD / DELETE — CREDITORS
+// ════════════════════════════════════
+function addCreditor() {
+  const name   = $('new-cred-name').value.trim();
+  const amount = num($('new-cred-amount').value);
+  const rate   = num($('new-cred-rate').value);
+  if (!name) { showToast('// ERROR: အမည်ထည့်ပါ', true); return; }
+  creditors.push({id:uid(), name, initAmount:amount, rate});
+  $('new-cred-name').value = '';
+  $('new-cred-amount').value = '';
+  $('new-cred-rate').value = '';
+  ensureLedger(); save();
+  renderSetup(); renderEntry();
+  showToast('// ADDED: '+name);
+}
+async function deleteCreditor(id) {
+  const c = creditors.find(x=>x.id===id);
+  const ok = await showConfirm(`"${c?c.name:'creditor'}" ကို ဖျက်မည်လား?`);
+  if (!ok) return;
+  creditors = creditors.filter(x=>x.id!==id);
+  save(); renderSetup(); renderEntry();
+  showToast('// DELETED');
+}
+function updateCreditorField(id, field, val) {
+  const cr = creditors.find(c=>c.id===id);
+  if (!cr) return;
+  cr[field] = field==='name' ? val : num(val);
+  runCalc(); renderSetupSummary();
+  renderEntryCreditors(); populateEntryOutputs(getIdx());
+  renderOverviewIfOpen();
+}
+
+// ════════════════════════════════════
+// ADD / DELETE — EXPENSE CATS
+// ════════════════════════════════════
+function addExpenseCategory() {
+  const name = $('new-exp-name').value.trim();
+  if (!name) { showToast('// ERROR: Category ထည့်ပါ', true); return; }
+  expCats.push({id:uid(), name});
+  $('new-exp-name').value = '';
+  save(); renderSetup(); renderEntry();
+  showToast('// ADDED: '+name);
+}
+async function deleteExpCat(id) {
+  const e = expCats.find(x=>x.id===id);
+  const ok = await showConfirm(`"${e?e.name:'category'}" ကို ဖျက်မည်လား?`);
+  if (!ok) return;
+  expCats = expCats.filter(x=>x.id!==id);
+  ledger.forEach(m=>{ delete m.expValues[id]; });
+  save(); renderSetup(); renderEntry();
+  showToast('// DELETED');
+}
+function updateExpCatName(id, val) {
+  const e = expCats.find(x=>x.id===id);
+  if (e) e.name = val;
+}
+
+// ════════════════════════════════════
+// RENDER SETUP
+// ════════════════════════════════════
+function renderSetup() {
+  renderCreditorsList();
+  renderExpCatsList();
+  renderSetupSummary();
+}
+function renderCreditorsList() {
+  const el = $('creditors-list');
+  if (!creditors.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--text3);padding:8px 0">ကြွေးမရှိသေး — EDIT နှိပ်ပြီး ထည့်ပါ</div>';
+    return;
+  }
+  const open = editState.creditors;
+  el.innerHTML = creditors.map(c => `
+    <div class="cred-sub">
+      <div style="display:grid;grid-template-columns:1fr 90px 36px;gap:8px;align-items:flex-end;margin-bottom:8px">
+        <div class="field">
+          <label>အမည်</label>
+          <input type="text" value="${c.name}" class="creditors-input"
+            ${open?'':'disabled'} style="opacity:${open?1:.55}"
+            onchange="updateCreditorField('${c.id}','name',this.value)">
+        </div>
+        <div class="field">
+          <label>တိုး (%)</label>
+          <input type="number" value="${c.rate||''}" placeholder="0" min="0" max="100"
+            class="creditors-input ${c.rate>0?'cr':''}"
+            ${open?'':'disabled'} style="opacity:${open?1:.55}"
+            oninput="updateCreditorField('${c.id}','rate',this.value)">
+        </div>
+        <button class="btn btn-del del-creditors"
+          style="display:${open?'inline-flex':'none'};padding:8px;justify-content:center;align-self:flex-end"
+          onclick="deleteCreditor('${c.id}')"><i class="fa-solid fa-trash"></i></button>
+      </div>
+      <div class="field">
+        <label>မူလကြွေး (Ks)</label>
+        <div class="iw"><span class="ipfx">Ks</span>
+          <input type="number" value="${c.initAmount||''}" placeholder="0"
+            class="pfx cr creditors-input"
+            ${open?'':'disabled'} style="opacity:${open?1:.55}"
+            oninput="updateCreditorField('${c.id}','initAmount',this.value)">
+        </div>
+      </div>
+    </div>`).join('');
+}
+function renderExpCatsList() {
+  const el = $('expenses-list');
+  if (!expCats.length) {
+    el.innerHTML = '<div style="font-size:12px;color:var(--text3);padding:8px 0">Category မရှိသေး — EDIT နှိပ်ပြီး ထည့်ပါ</div>';
+    return;
+  }
+  const open = editState.expenses;
+  el.innerHTML = `<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center">
+    ${expCats.map(e=>`
+      <div style="display:contents">
+        <div class="field" style="margin-bottom:6px">
+          <input type="text" value="${e.name}" class="expenses-input"
+            ${open?'':'disabled'} style="opacity:${open?1:.55}"
+            onchange="updateExpCatName('${e.id}',this.value)">
+        </div>
+        <button class="btn btn-del del-expenses" style="display:${open?'inline-flex':'none'};margin-bottom:6px;justify-content:center"
+          onclick="deleteExpCat('${e.id}')"><i class="fa-solid fa-trash"></i></button>
+      </div>`).join('')}
+  </div>`;
+}
+function renderSetupSummary() {
+  const el = $('setup-summary'); if (!el) return;
+  const totalCred = creditors.reduce((s,c)=>s+(c.initAmount||0), 0);
+  el.innerHTML = creditors.map(c=>`
+    <div class="srow">
+      <span class="sl">${c.name}${c.rate>0?` <span style="font-size:9px;color:var(--acc2);background:var(--acc2-dim);padding:1px 6px;border-radius:3px">${c.rate}%/mo</span>`:''}</span>
+      <span class="sv" style="color:var(--acc2)">${fmt(c.initAmount)} Ks</span>
+    </div>`).join('')+`
+  <div class="srow" style="padding-top:10px;margin-top:4px">
+    <span class="sl" style="font-weight:800;color:var(--text)">Grand Total</span>
+    <span class="sv" style="color:var(--acc1);font-size:18px">${fmt(totalCred)} Ks</span>
+  </div>
+  <div style="margin-top:12px;font-size:10px;color:var(--text3);font-family:var(--font-display)">
+    EXP_CATS: ${expCats.map(e=>`<span style="background:var(--surf2);border:1px solid var(--border);padding:2px 8px;border-radius:var(--r);margin:2px;display:inline-block">${e.name}</span>`).join('')||'မရှိသေး'}
+  </div>`;
+}
+
+// ════════════════════════════════════
+// CORE CALC
+// ════════════════════════════════════
+function runCalc() {
+  const totalBase = creditors.reduce((s,c)=>s+(c.initAmount||0), 0);
+  const carries = {};
+  creditors.forEach(c=>{ carries[c.id] = c.initAmount||0; });
+  let totSaved=0, totPaid=0, cum=0;
+
+  for (let i=0; i<12; i++) {
+    const m = ledger[i];
+    if (!m.expValues) m.expValues={};
+    if (!m.payments)  m.payments={};
+
+    m._startAmounts = {};
+    creditors.forEach(c=>{ m._startAmounts[c.id] = carries[c.id]||0; });
+
+    m._totalExp = 0;
+    expCats.forEach(e=>{ m._totalExp += num(m.expValues[e.id]); });
+    m._available = num(m.salary) - m._totalExp;
+
+    m._interests={}; m._pays={}; m._outs={}; m._rems={};
+    let totalOut=0, totalRem=0;
+
+    creditors.forEach(c=>{
+      const start    = carries[c.id]||0;
+      const interest = Math.round(start*(c.rate/100));
+      const rawPay   = num((m.payments||{})[c.id]);
+      const actualPay= start>0 ? Math.min(start,rawPay) : 0;
+      const out      = actualPay+interest;
+      const rem      = Math.max(0,start-actualPay);
+      m._interests[c.id]=interest; m._pays[c.id]=actualPay;
+      m._outs[c.id]=out; m._rems[c.id]=rem;
+      carries[c.id]=rem;
+      totalOut+=out; totalRem+=rem; totPaid+=actualPay;
+    });
+
+    m._totalOut=totalOut; m._totalRem=totalRem;
+    const raw=m._available-totalOut;
+    m._leftover=Math.max(0,raw); m._deficit=raw<0?Math.abs(raw):0;
+    cum+=m._leftover; m._cum=cum; totSaved+=m._leftover;
+  }
+
+  save();
+  const bPct=BIKE_GOAL>0?Math.min(100,Math.round(totSaved/BIKE_GOAL*100)):0;
+  const dPct=totalBase>0?Math.min(100,Math.round(totPaid/totalBase*100)):0;
+  const lastRem=ledger[11]?ledger[11]._totalRem||0:0;
+  $('bike-pct').textContent=bPct+'%'; $('bike-amt').textContent=fmt(totSaved)+' / 5,000,000 MMK'; $('bike-bar').style.width=bPct+'%';
+  $('debt-pct').textContent=dPct+'%'; $('debt-amt').textContent=fmt(totPaid)+' / '+fmt(totalBase)+' MMK'; $('debt-bar').style.width=dPct+'%';
+  $('hdr-saved').textContent=fmt(totSaved)+' MMK';
+  $('hdr-debt-rem').textContent=fmt(lastRem)+' MMK';
+  return {totSaved, totPaid, totalBase};
+}
+
+// ════════════════════════════════════
+// MONTH ENTRY
+// ════════════════════════════════════
+function getIdx() { return parseInt($('month-select').value); }
+function prevMonth() { const s=$('month-select'); if(s.selectedIndex>0){s.selectedIndex--;renderEntry();} }
+function nextMonth() { const s=$('month-select'); if(s.selectedIndex<11){s.selectedIndex++;renderEntry();} }
+
+function updateEntry(field, val) {
+  const idx=getIdx();
+  if (field==='salary') ledger[idx].salary=num(val);
+  runCalc(); populateEntryOutputs(idx); renderOverviewIfOpen();
+}
+function updateExpEntry(catId, val) {
+  const idx=getIdx();
+  if (!ledger[idx].expValues) ledger[idx].expValues={};
+  ledger[idx].expValues[catId]=num(val);
+  runCalc(); populateEntryOutputs(idx); renderOverviewIfOpen();
+}
+function updatePayEntry(credId, val) {
+  const idx=getIdx();
+  if (!ledger[idx].payments) ledger[idx].payments={};
+  ledger[idx].payments[credId]=num(val);
+  runCalc(); populateEntryOutputs(idx); renderOverviewIfOpen();
+}
+
+function renderEntry() {
+  lockIncome(); runCalc();
+  renderEntryExpenses(); renderEntryCreditors();
+  populateEntryOutputs(getIdx());
+}
+
+function renderEntryExpenses() {
+  const el=$('entry-expenses-list'); if(!el) return;
+  const idx=getIdx(); const m=ledger[idx];
+  if (!expCats.length) {
+    el.innerHTML='<div style="font-size:12px;color:var(--text3)">Setup မှ Category ထည့်ပါ</div>'; return;
+  }
+  el.innerHTML=expCats.map(e=>`
+    <div class="field" style="margin-bottom:10px">
+      <label>${e.name}</label>
+      <div class="iw"><span class="ipfx">Ks</span>
+        <input type="number" id="exp-${e.id}" value="${(m.expValues&&m.expValues[e.id])||''}" placeholder="0"
+          class="pfx" oninput="updateExpEntry('${e.id}',this.value)">
+      </div>
+    </div>`).join('');
+}
+
+function renderEntryCreditors() {
+  const el=$('entry-creditors-list'); if(!el) return;
+  const idx=getIdx(); const m=ledger[idx];
+
+  // Filter: hide creditors that are fully paid off (initAmount>0 AND rem===0 across ALL months up to this point)
+  const visibleCreditors = creditors.filter(c=>{
+    const initAmt = c.initAmount||0;
+    if (initAmt===0) return true; // not set up yet, show
+    const rem = m._rems ? m._rems[c.id]||0 : initAmt;
+    const start = m._startAmounts ? m._startAmounts[c.id]||0 : initAmt;
+    return start > 0 || rem > 0; // hide only if start is 0 (already fully paid before this month)
+  });
+
+  if (!visibleCreditors.length) {
+    el.innerHTML='<div class="card" style="text-align:center;padding:20px;color:var(--acc4);font-family:var(--font-display);font-size:12px"><i class="fa-solid fa-check-circle"></i> // ALL_DEBTS_CLEARED</div>';
+    return;
+  }
+
+  el.innerHTML=visibleCreditors.map(c=>{
+    const start = m._startAmounts ? m._startAmounts[c.id]||0 : 0;
+    const interest = m._interests ? m._interests[c.id]||0 : 0;
+    const out = m._outs ? m._outs[c.id]||0 : 0;
+    const rem = m._rems ? m._rems[c.id]||0 : 0;
+    const pay = (m.payments&&m.payments[c.id])||0;
+    const justPaid = start>0 && rem===0 && pay>0;
+    return `
+    <div class="card" style="margin-bottom:12px${justPaid?';border-color:var(--acc4)':''}">
+      <div class="debt-block">
+        <div class="debt-head">
+          <div class="debt-name">💳 ${c.name}
+            ${c.rate>0?`<span class="dtag dt-r">${c.rate}% / mo</span>`:`<span class="dtag dt-g">No Interest</span>`}
+            ${justPaid?'<span class="dtag dt-g">✅ PAID!</span>':''}
+          </div>
+          <div class="debt-rem">ကျန်: <strong id="cr-rem-${c.id}" style="color:${rem===0?'var(--acc4)':'var(--acc6)'}">${fmt(rem)} Ks</strong></div>
+        </div>
+        <div class="g2">
+          <div class="field">
+            <label>ဒီလ စတင်ကြွေး</label>
+            <div class="iw"><span class="ipfx">Ks</span>
+              <input type="number" id="cr-start-${c.id}" value="${start||''}" disabled class="pfx">
+            </div>
+          </div>
+          <div class="field">
+            <label>ဆပ်မည့်ငွေ</label>
+            <div class="iw"><span class="ipfx">Ks</span>
+              <input type="number" id="pay-${c.id}" value="${pay||''}" placeholder="0"
+                class="pfx cg" oninput="updatePayEntry('${c.id}',this.value)">
+            </div>
+          </div>
+        </div>
+        ${c.rate>0?`<div class="irow ir" style="margin-top:10px"><span>တိုးကြေး (${c.rate}%)</span><strong id="cr-int-${c.id}">${fmt(interest)} MMK</strong></div>`:''}
+        <div class="irow ${c.rate>0?'iy':'io'}" style="margin-top:6px">
+          <span>ဒီလ ထုတ်ပေးရမည်</span><strong id="cr-out-${c.id}">${fmt(out)} MMK</strong>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function populateEntryOutputs(idx) {
+  const m=ledger[idx];
+  const focused=document.activeElement;
+
+  const salEl=$('e-salary');
+  if (salEl&&salEl!==focused) salEl.value=m.salary||'';
+
+  expCats.forEach(e=>{
+    const el=$('exp-'+e.id);
+    if (el&&el!==focused) el.value=(m.expValues&&m.expValues[e.id])||'';
+  });
+  creditors.forEach(c=>{
+    const payEl=$('pay-'+c.id);
+    if (payEl&&payEl!==focused) payEl.value=(m.payments&&m.payments[c.id])||'';
+
+    const interest=m._interests?m._interests[c.id]||0:0;
+    const out=m._outs?m._outs[c.id]||0:0;
+    const rem=m._rems?m._rems[c.id]||0:0;
+    const start=m._startAmounts?m._startAmounts[c.id]||0:0;
+
+    const startEl=$('cr-start-'+c.id);
+    const remEl=$('cr-rem-'+c.id);
+    const intEl=$('cr-int-'+c.id);
+    const outEl=$('cr-out-'+c.id);
+    if (startEl) startEl.value=start||'';
+    if (remEl)   { remEl.textContent=fmt(rem)+' Ks'; remEl.style.color=rem===0?'var(--acc4)':'var(--acc6)'; }
+    if (intEl)   intEl.textContent=fmt(interest)+' MMK';
+    if (outEl)   outEl.textContent=fmt(out)+' MMK';
+  });
+
+  $('e-total-exp').textContent=fmt(m._totalExp)+' MMK';
+  $('e-available').textContent=fmt(m._available)+' MMK';
+  $('e-total-pay').textContent=fmt(m._totalOut);
+  $('e-leftover').textContent=fmt(m._leftover);
+  $('e-rem-total').textContent=fmt(m._totalRem);
+  const dw=$('deficit-warn');
+  if (m._deficit>0) { dw.style.display='block'; $('deficit-amt').textContent=fmt(m._deficit); }
+  else dw.style.display='none';
+}
+
+// ════════════════════════════════════
+// OVERVIEW
+// ════════════════════════════════════
+function renderOverview() {
+  const activeIdx=getIdx();
+  const thead=$('overview-thead');
+  thead.innerHTML=`<th style="text-align:left">Month</th>`+
+    creditors.map(c=>`<th>${c.name.slice(0,5)}.Out</th>`).join('')+
+    `<th>Total</th><th style="color:var(--acc4)">Left</th><th style="color:var(--acc1)">Cum.</th>`;
+
+  const tbody=$('overview-body');
+  let totSaved=0, totPaid=0;
+  tbody.innerHTML='';
+  ledger.forEach((m,i)=>{
+    const active=i===activeIdx;
+    totSaved+=m._leftover||0;
+    creditors.forEach(c=>{ totPaid+=m._pays?m._pays[c.id]||0:0; });
+    const defBadge=m._deficit>0?`<span class="bdef">-${fmt(m._deficit)}</span>`:'';
+    const credCols=creditors.map(c=>`<td class="tc3">${fmt(m._outs?m._outs[c.id]||0:0)}</td>`).join('');
+    tbody.innerHTML+=`
+    <tr class="${active?'arow':''}" onclick="jumpTo(${i})">
+      <td style="${active?'color:var(--acc1)':''}">${MONTHS[i].slice(0,3)}${active?' ←':''}</td>
+      ${credCols}
+      <td>${fmt(m._totalOut)}${defBadge}</td>
+      <td class="${(m._leftover||0)>0?'tc4':'tc6'}">${fmt(m._leftover)}</td>
+      <td class="tc1">${fmt(m._cum)}</td>
+    </tr>`;
+  });
+  const bPct=Math.min(100,Math.round(totSaved/BIKE_GOAL*100));
+  $('ov-saved').textContent=fmt(totSaved);
+  $('ov-paid').textContent=fmt(totPaid);
+  $('ov-bike-pct').textContent=bPct+'%';
+}
+function jumpTo(i) { $('month-select').value=i; renderEntry(); switchTab('entry',document.querySelectorAll('.tab')[1]); }
+function renderOverviewIfOpen() { if ($('panel-overview').classList.contains('active')) renderOverview(); }
+
+// ════════════════════════════════════
+// RESET
+// ════════════════════════════════════
+async function confirmReset() {
+  const ok = await showConfirm('အချက်အလက်အကုန်လုံး ပြန်လည်ဖျက်မည်လား? ဒီ action ကို undo မလုပ်နိုင်ပါ။');
+  if (!ok) return;
+  localStorage.removeItem(STORAGE_KEY);
+  creditors=[]; expCats=[]; ledger=[];
+  init();
+  showToast('// RESET COMPLETE');
+}
+
+// ════════════════════════════════════
+// BOOT
+// ════════════════════════════════════
+window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
